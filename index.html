@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Display test</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="scene" id="scene">
+    <img class="background" src="./assets2/background_gray.png" alt="" aria-hidden="true">
+
+    <div class="triangle" aria-hidden="true">
+      <img src="./assets2/triangle_gray.png" alt="" draggable="false">
+    </div>
+
+    <div class="decorations" aria-hidden="true">
+      <div class="floater a01">
+        <img src="./assets2/a01.png" alt="" draggable="false">
+      </div>
+      <div class="floater a02">
+        <img src="./assets2/a02.png" alt="" draggable="false">
+      </div>
+      <div class="floater a03">
+        <img src="./assets2/a03.png" alt="" draggable="false">
+      </div>
+      <div class="floater a04">
+        <img src="./assets2/a04.png" alt="" draggable="false">
+      </div>
+      <div class="floater a05">
+        <img src="./assets2/a05.png" alt="" draggable="false">
+      </div>
+      <div class="floater a06">
+        <img src="./assets2/a06.png" alt="" draggable="false">
+      </div>
+      <div class="floater a07">
+        <img src="./assets2/a07.png" alt="" draggable="false">
+      </div>
+    </div>
+
+    <div class="test-position" id="testPosition">
+      <button class="test-button" id="testButton" type="button"
+              aria-label="Start display and audio test">
+        <span class="test-symbol" aria-hidden="true">
+          <span class="test-dot"></span>
+        </span>
+        <span class="test-label" id="testLabel">START TEST</span>
+        <span class="test-step" id="testStep">01 / 02</span>
+      </button>
+    </div>
+
+    <p class="hint" id="hint" role="status">
+      Tap the square to begin.
+    </p>
+
+    <section class="terminal" id="terminal" aria-labelledby="terminalTitle" hidden>
+      <header class="terminal-header">
+        <span class="terminal-lights" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <h1 id="terminalTitle">DISPLAY DIAGNOSTICS</h1>
+      </header>
+
+      <div class="terminal-body">
+        <p class="terminal-output" aria-hidden="true"><span id="typedText"></span><span class="caret"></span></p>
+        <p class="sr-only" id="accessibleOutput"></p>
+
+        <div class="live-status">
+          <p id="imageStatus">Images: checking…</p>
+          <p id="audioStatus">Audio: waiting for interaction</p>
+        </div>
+
+        <p class="terminal-note">
+          Screen values use CSS pixels. Resize to update.
+        </p>
+      </div>
+    </section>
+
+    <section class="player" aria-label="Music player">
+      <div class="track-info">
+        <span class="track-counter" id="trackCounter">01 / 03</span>
+        <p class="track-title" id="trackTitle">Track 01</p>
+        <p class="player-status" id="playerStatus" role="status">
+          Ready to start
+        </p>
+      </div>
+
+      <div class="player-controls">
+        <button id="playButton" type="button" aria-label="Play music" aria-pressed="false">
+          Play
+        </button>
+        <button id="nextButton" type="button" aria-label="Next track">
+          Next →
+        </button>
+      </div>
+
+      <div class="timeline">
+        <span id="currentTime">0:00</span>
+        <input id="seek" type="range" min="0" max="100" value="0"
+               step="0.1" aria-label="Track position" disabled>
+        <span id="duration">0:00</span>
+      </div>
+    </section>
+
+    <audio id="audio" preload="metadata"></audio>
+  </main>
+</body>
+</html>
